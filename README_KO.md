@@ -51,7 +51,7 @@ https://GITHUB사용자명.github.io
 ## 4. 휴대폰에서 처음 연결
 
 1. GitHub Pages 주소를 안드로이드 **Chrome**으로 엽니다.
-2. 첫 화면에 OAuth 클라이언트 ID를 붙여 넣습니다.
+2. 배포본에는 OAuth 클라이언트 ID가 기본 입력되어 있으므로 그대로 둡니다.
 3. Google Sheet 전체 URL을 붙여 넣습니다. 웹앱이 ID 부분을 자동 추출합니다.
 4. 시트 탭 이름과 질문 시작 행을 입력합니다.
 5. `Google 연결`을 누르고 본인 계정으로 Sheets 접근을 허용합니다.

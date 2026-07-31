@@ -4,6 +4,7 @@ const SETTINGS_KEY = "voiceQa.settings.v1";
 const DB_NAME = "voice-qa-notebook";
 const DB_VERSION = 1;
 const SHEETS_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
+const DEFAULT_CLIENT_ID = "739402601617-2hafdeqqs17ikhod7v7lhfe03a3vhqcf.apps.googleusercontent.com";
 
 const state = {
   config: null,
@@ -94,7 +95,7 @@ function readSettings() {
 }
 
 function fillSettingsForm(config = {}) {
-  el.clientIdInput.value = config.clientId || "";
+  el.clientIdInput.value = config.clientId || DEFAULT_CLIENT_ID;
   el.sheetIdInput.value = config.sheetId || "";
   el.sheetNameInput.value = config.sheetName || "시트1";
   el.startRowInput.value = config.startRow || 1;
