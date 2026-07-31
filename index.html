@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#101828">
+  <meta name="description" content="운동하면서 음성으로 답하고 Google Sheets에 동기화하는 Q&A 노트">
+  <title>음성 Q&A 노트</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">VOICE Q&amp;A</p>
+        <h1>운동용 음성 노트</h1>
+      </div>
+      <button id="settingsBtn" class="icon-btn" type="button" aria-label="설정 열기">⚙️</button>
+    </header>
+
+    <section id="setupCard" class="panel setup-card">
+      <h2>처음 한 번만 연결하세요</h2>
+      <p class="muted">Google Sheets API를 통해 A열 질문을 읽고 B열에 답변을 저장합니다.</p>
+
+      <label>
+        Google OAuth 클라이언트 ID
+        <input id="clientIdInput" type="text" inputmode="text" placeholder="1234...apps.googleusercontent.com" autocomplete="off">
+      </label>
+      <label>
+        스프레드시트 ID 또는 전체 URL
+        <input id="sheetIdInput" type="text" inputmode="url" placeholder="https://docs.google.com/spreadsheets/d/..." autocomplete="off">
+      </label>
+      <div class="form-row">
+        <label>
+          시트 탭 이름
+          <input id="sheetNameInput" type="text" value="시트1" autocomplete="off">
+        </label>
+        <label>
+          질문 시작 행
+          <input id="startRowInput" type="number" min="1" value="1">
+        </label>
+      </div>
+      <label class="check-label">
+        <input id="autoSpeakInput" type="checkbox">
+        다음 항목으로 이동할 때 질문을 소리 내어 읽기
+      </label>
+
+      <div class="setup-actions">
+        <button id="saveSettingsBtn" class="btn secondary" type="button">설정 저장</button>
+        <button id="connectBtn" class="btn primary" type="button">Google 연결</button>
+      </div>
+      <p class="tiny">OAuth 클라이언트 ID와 시트 정보는 이 휴대폰에만 저장됩니다. Google 비밀번호나 액세스 토큰은 저장하지 않습니다.</p>
+    </section>
+
+    <section id="qaCard" class="panel qa-card hidden" aria-live="polite">
+      <div class="progress-row">
+        <span id="progressText">0 / 0</span>
+        <span id="syncBadge" class="badge local">휴대폰 저장</span>
+      </div>
+      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+
+      <div class="question-wrap">
+        <p id="rowText" class="row-text"></p>
+        <h2 id="questionText">질문을 불러오는 중입니다.</h2>
+        <button id="speakQuestionBtn" class="text-btn" type="button">🔊 질문 읽기</button>
+      </div>
+
+      <label class="answer-label" for="answerInput">내 답변</label>
+      <textarea id="answerInput" rows="8" placeholder="마이크 버튼을 누르고 말하거나 직접 입력하세요."></textarea>
+      <p id="statusText" class="status-text">준비됨</p>
+
+      <div class="mic-zone">
+        <button id="micBtn" class="mic-btn" type="button" aria-pressed="false">
+          <span class="mic-icon">🎙️</span>
+          <span id="micLabel">음성 입력 시작</span>
+        </button>
+      </div>
+
+      <div class="nav-row">
+        <button id="prevBtn" class="btn secondary" type="button">← 이전</button>
+        <button id="nextBtn" class="btn next" type="button">저장하고 다음 →</button>
+      </div>
+
+      <details class="command-help">
+        <summary>음성 명령 보기</summary>
+        <p>“다음 질문”, “이전 질문”, “음성 입력 중지”라고 말할 수 있습니다. 명령 문장은 답변에 추가되지 않습니다.</p>
+      </details>
+    </section>
+
+    <section id="emptyCard" class="panel hidden">
+      <h2>저장된 질문이 없습니다</h2>
+      <p class="muted">Google에 연결해 질문을 불러오거나 설정을 확인하세요.</p>
+      <button id="openSettingsBtn" class="btn primary" type="button">설정 열기</button>
+    </section>
+
+    <footer>
+      <button id="syncBtn" class="footer-btn" type="button">↻ 시트 동기화</button>
+      <button id="backupBtn" class="footer-btn" type="button">⇩ CSV 백업</button>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
