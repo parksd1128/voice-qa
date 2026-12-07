@@ -10,6 +10,10 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="stylesheet" href="./owner-footer/shared-footer.css?v=723b9f8f250a">
+<link rel="stylesheet" href="./owner-footer/owner-footer.css?v=fc7fb259e128">
+<script defer src="./owner-footer/footer-standalone.js?v=15f6c279e545"></script>
+<script defer src="./owner-footer/footer-tools.js?v=cd50d7ed7e4a"></script>
 </head>
 <body>
   <main class="app-shell">
@@ -104,5 +108,10 @@
 
   <div id="toast" class="toast" role="status"></div>
   <script src="./app.js"></script>
+<footer class="owner-footer" data-owner-footer aria-label="문의 및 공통 도구" hidden>
+  <a data-footer-contact-link href="https://script.google.com/macros/s/AKfycbzK7Sa0s3cAkJcjHngIQ2CajKPwJdch7VeAd90sQVOW64Ii_9ejikGhChLja4F-eeraXA/exec" target="_blank" rel="noopener noreferrer">문의하기</a>
+  <span aria-hidden="true">·</span>
+  <div data-owner-tools data-footer-tools-new-tab></div>
+</footer>
 </body>
 </html>
